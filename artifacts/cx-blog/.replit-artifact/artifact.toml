@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "CX Intelligence Hub"
+version = "1.0.0"
+id = "artifacts/cx-blog"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 21689
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/cx-blog run dev"
+
+[services.env]
+PORT = "21689"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/cx-blog", "run", "build"]
+publicDir = "artifacts/cx-blog/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

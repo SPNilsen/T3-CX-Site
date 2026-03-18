@@ -1,0 +1,25 @@
+packages:
+  "framer-motion": "Smooth page transitions and micro-interactions for premium feel"
+  "recharts": "Beautiful glassmorphism styled charts for analytics dashboard"
+  "react-markdown": "Rendering blog post content with markdown"
+  "date-fns": "Formatting post dates and analytics time series"
+  "clsx": "Utility for conditionally joining classNames"
+  "tailwind-merge": "Utility to resolve Tailwind class conflicts"
+  "uuid": "Generating unique session IDs for analytics tracking"
+  "lucide-react": "Beautiful consistent iconography"
+  "react-hook-form": "Form state management"
+  "@hookform/resolvers": "Zod integration for forms"
+  "zod": "Schema validation for forms"
+
+images:
+  - path: "artifacts/cx-blog/public/images/hero-bg.png"
+    description: "Deep space abstract background with subtle glowing neon blue and purple glassmorphism elements, very dark, highly premium and editorial"
+    aspect_ratio: "16:9"
+  - path: "artifacts/cx-blog/public/images/logo.png"
+    description: "Minimalist glowing neon blue geometric tech logo suitable for a CX Intelligence platform, on transparent background"
+    aspect_ratio: "1:1"
+
+notes:
+  - "Authentication relies on JWT stored in localStorage as cx_hub_token."
+  - "Proxy handles /api routes automatically."
+  - "Generated API hooks from @workspace/api-client-react are wrapped to include Authorization headers."
