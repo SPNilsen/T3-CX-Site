@@ -1,4 +1,5 @@
-import app from "./app";
+import app from "./app.js";
+import { autoSeed } from "./lib/seed.js";
 
 const rawPort = process.env["PORT"];
 
@@ -14,6 +15,12 @@ if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
-app.listen(port, () => {
-  console.log(`Server listening on port ${port}`);
+// Run auto-seed on startup (no-op if already seeded)
+autoSeed().then(() => {
+  app.listen(port, () => {
+    console.log(`Server listening on port ${port}`);
+  });
+}).catch((err) => {
+  console.error("Startup error:", err);
+  process.exit(1);
 });
